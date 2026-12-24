@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2+mc26.4
+### Changed
+- Runs on Minecraft 26.4 and 26.4.1 (one jar for both). Needs Java 25, Fabric Loader 0.20.1 or newer, and Fabric API.
+
 ## 1.3.2 — 2026-11-25
 ### Fixed
 - LOD install failing with "Illegal char <:>" when connected through an address with a port (e.g. `play.wynncraft.com:25565`). (#11)
