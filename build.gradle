@@ -25,9 +25,8 @@ dependencies {
 
     // Distant Horizons API (7.3.0 is the API version shipped in Distant Horizons 3.4.0)
     implementation "maven.modrinth:DistantHorizonsApi:7.3.0"
-    // Distant Horizons mod (dev runtime only). Off until Distant Horizons publishes a 26.4 build; the newest one,
-    // 3.4.0-26.3, targets Minecraft 26.3 and will not load on 26.4. Re-enable with the 26.4 version tag.
-    // runtimeOnly "maven.modrinth:DistantHorizons:3.4.0-26.3"
+    // Distant Horizons mod (dev runtime only). For a 26.4.1 dev run, use the 26.4.1 build of Distant Horizons.
+    runtimeOnly "maven.modrinth:DistantHorizons:3.4.1-26.4"
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
