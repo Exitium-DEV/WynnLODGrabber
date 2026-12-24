@@ -1,0 +1,51 @@
+# Compiles the mod against every supported Minecraft version. The jar to use is the "wynnlodgrabber" artifact.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: "26.4"
+            fabric: "0.169.4+26.4"
+          - minecraft: "26.4.1"
+            fabric: "0.170.1+26.4.1"
+    name: Minecraft ${{ matrix.minecraft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build -Pminecraft_version=${{ matrix.minecraft }} -Pfabric_version=${{ matrix.fabric }}
+
+      # Built against the oldest supported version, so this one jar is for 26.4 and 26.4.1.
+      - name: Upload jar
+        if: matrix.minecraft == '26.4'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wynnlodgrabber
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
